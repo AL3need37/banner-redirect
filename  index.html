@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Banner Redirect</title>
+  <script src="https://cdn.jsdelivr.net/npm/exif-js@2.3.0/exif.js"></script>
+</head>
+<body>
+  <img id="banner" src="1000173006.jpg" alt="Banner" style="max-width:100%;cursor:pointer;">
+  <script>
+    document.getElementById('banner').onclick = function () {
+      EXIF.getData(this, function () {
+        let url = EXIF.getTag(this, "UserComment") || EXIF.getTag(this, "Copyright");
+        if (url && url.startsWith("http")) {
+          window.location.href = url; // إعادة التوجيه فورًا
+        } else {
+          alert("لم يُعثر على رابط داخل الصورة");
+        }
+      });
+    };
+  </script>
+</body>
+</html>
